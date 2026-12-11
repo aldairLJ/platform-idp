@@ -17,14 +17,14 @@ spec:
     spec:
       containers:
         - name: sample-api
-          image: ghcr.io/aldairlj/platform-idp/sample-api:latest
+          image: ghcr.io/aldairlj/platform-idp/sample-api:3d423472792041bf3d6e68eff8f68dbc7c531aa9
           imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 8000
           env:
             - name: APP_VERSION
-              value: "latest"
+              value: "3d423472792041bf3d6e68eff8f68dbc7c531aa9"
           livenessProbe:
             httpGet:
               path: /health
