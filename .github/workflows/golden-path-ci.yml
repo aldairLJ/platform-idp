@@ -49,6 +49,9 @@ jobs:
         working-directory: ${{ inputs.app_path }}
         run: python -m pytest -v
 
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -76,10 +79,11 @@ jobs:
           vuln-type: os,library
           severity: CRITICAL,HIGH
 
-      - name: Push image to GHCR
+      - name: Push multi-arch image to GHCR
         uses: docker/build-push-action@v6
         with:
           context: ${{ inputs.app_path }}
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: |
             ghcr.io/${{ inputs.image_name }}:${{ github.sha }}
