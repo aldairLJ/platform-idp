@@ -1,0 +1,24 @@
+name: sample-api CI/CD
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/sample-api/**"
+      - ".github/workflows/golden-path-ci.yml"
+      - ".github/workflows/sample-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/golden-path-ci.yml
+    with:
+      app_name: sample-api
+      app_path: apps/sample-api
+      manifest_path: gitops/manifests/sample-api/deployment.yaml
+      image_name: aldairlj/platform-idp/sample-api
