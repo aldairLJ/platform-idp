@@ -47,7 +47,7 @@ jobs:
 
       - name: Run unit tests
         working-directory: ${{ inputs.app_path }}
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
